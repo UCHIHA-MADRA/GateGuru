@@ -1,0 +1,330 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE Practice Hub - AI & Data Structures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#10b981',
+                        neutral: '#f8fafc',
+                        'neutral-dark': '#1e293b',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- @COMPONENT: AppHeader -->
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-graduation-cap text-primary text-2xl"></i>
+                        <h1 class="text-xl font-bold text-gray-900">GATE Practice Hub</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-600">
+                        <span data-bind="user.progress.totalQuestions">Progress: 15/50 Questions</span>
+                    </div>
+                    <button class="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-download mr-2"></i>Export Notes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: AppHeader -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <!-- @COMPONENT: SubjectSidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">Subjects</h2>
+                    
+                    <!-- Subject Selection -->
+                    <div class="space-y-3 mb-6">
+                        <button data-event="click:selectSubject" data-implementation="Switch to AI subject view" 
+                                class="w-full text-left p-3 rounded-lg bg-primary text-white font-medium">
+                            <i class="fas fa-robot mr-2"></i>
+                            Artificial Intelligence
+                            <div class="text-sm opacity-90 mt-1">Progress: 8/25</div>
+                        </button>
+                        <button data-event="click:selectSubject" data-implementation="Switch to DS subject view"
+                                class="w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-project-diagram mr-2"></i>
+                            Data Structures
+                            <div class="text-sm text-gray-600 mt-1">Progress: 7/25</div>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="border-t border-gray-200 pt-4">
+                        <h3 class="text-sm font-medium text-gray-700 mb-3">Quick Stats</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Correct Answers:</span>
+                                <span class="font-medium text-accent" data-bind="stats.correct">12</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Total Attempted:</span>
+                                <span class="font-medium" data-bind="stats.attempted">15</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Accuracy:</span>
+                                <span class="font-medium text-primary" data-bind="stats.accuracy">80%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes Search -->
+                    <div class="border-t border-gray-200 pt-4 mt-4">
+                        <h3 class="text-sm font-medium text-gray-700 mb-3">Search Notes</h3>
+                        <div class="relative">
+                            <input type="text" placeholder="Search your notes..." 
+                                   class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: SubjectSidebar -->
+
+            <!-- @COMPONENT: MainContent -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    
+                    <!-- Question Header -->
+                    <div class="border-b border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-xl font-semibold text-gray-900">Question 8 of 25</h2>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">Difficulty:</span>
+                                <span class="px-2 py-1 bg-amber-100 text-amber-800 text-xs font-medium rounded">Medium</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-gray-600">
+                            <span><i class="fas fa-tag mr-1"></i>Topic: Machine Learning</span>
+                            <span><i class="fas fa-calendar mr-1"></i>GATE 2023</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Content -->
+                    <div class="p-6">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-gray-900 mb-4" data-mock="true">
+                                Which of the following algorithms is most suitable for finding the optimal policy in a Markov Decision Process (MDP) when the environment dynamics are unknown?
+                            </h3>
+                            
+                            <!-- Multiple Choice Options -->
+                            <!-- @STATE: selectedAnswer:string = null, answeredQuestions:Array = [] -->
+                            <div class="space-y-3">
+                                <label class="flex items-start space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="answer" value="A" class="mt-1 text-primary focus:ring-primary" data-event="change:selectAnswer">
+                                    <div>
+                                        <span class="font-medium text-gray-700">A)</span>
+                                        <span class="ml-2" data-mock="true">Value Iteration</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-start space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="answer" value="B" class="mt-1 text-primary focus:ring-primary" data-event="change:selectAnswer">
+                                    <div>
+                                        <span class="font-medium text-gray-700">B)</span>
+                                        <span class="ml-2" data-mock="true">Q-Learning</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-start space-x-3 p-3 border border-primary bg-blue-50 rounded-lg cursor-pointer">
+                                    <input type="radio" name="answer" value="C" class="mt-1 text-primary focus:ring-primary" checked data-bind="userAnswer">
+                                    <div>
+                                        <span class="font-medium text-gray-700">C)</span>
+                                        <span class="ml-2" data-mock="true">Policy Iteration</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-start space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <input type="radio" name="answer" value="D" class="mt-1 text-primary focus:ring-primary" data-event="change:selectAnswer">
+                                    <div>
+                                        <span class="font-medium text-gray-700">D)</span>
+                                        <span class="ml-2" data-mock="true">Monte Carlo Tree Search</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question Actions -->
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                            <div class="flex space-x-3">
+                                <button data-event="click:previousQuestion" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                                    <i class="fas fa-chevron-left mr-2"></i>Previous
+                                </button>
+                                <button data-event="click:nextQuestion" class="px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-blue-700 transition-colors">
+                                    Next<i class="fas fa-chevron-right ml-2"></i>
+                                </button>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button data-event="click:markForReview" class="px-4 py-2 border border-amber-300 text-amber-700 rounded-md text-sm font-medium hover:bg-amber-50 transition-colors">
+                                    <i class="fas fa-bookmark mr-2"></i>Mark for Review
+                                </button>
+                                <button data-event="click:submitAnswer" data-implementation="Save answer to local storage and update progress" class="px-4 py-2 bg-accent text-white rounded-md text-sm font-medium hover:bg-emerald-600 transition-colors">
+                                    <i class="fas fa-check mr-2"></i>Submit Answer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Answer History -->
+                <div class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Your Answer History</h3>
+                    <div class="text-sm text-gray-600 mb-3">Current Question:</div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div class="flex items-center justify-between">
+                            <span>Selected Answer: <strong data-bind="currentAnswer">Option C - Policy Iteration</strong></span>
+                            <span class="text-xs text-gray-500" data-bind="answerTimestamp">Answered 2 minutes ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: MainContent -->
+
+            <!-- @COMPONENT: NotesPanel -->
+            <div class="lg:col-span-1">
+                <div class="space-y-6">
+                    
+                    <!-- Subject Notes -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-sticky-note mr-2 text-primary"></i>Subject Notes
+                        </h3>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">AI - General Notes</label>
+                            <textarea placeholder="Add your general notes about Artificial Intelligence topics..." 
+                                      class="w-full h-32 p-3 border border-gray-300 rounded-md text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                      data-implementation="Auto-save to localStorage on change" data-mock="true">MDP fundamentals:
+- States, Actions, Transitions
+- Bellman equations
+- Value vs Policy iteration differences</textarea>
+                        </div>
+                        <button data-event="click:saveSubjectNotes" class="w-full px-3 py-2 bg-gray-100 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-save mr-2"></i>Save Subject Notes
+                        </button>
+                    </div>
+
+                    <!-- Question-Specific Notes -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-comment-dots mr-2 text-accent"></i>Question Notes
+                        </h3>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Notes for Question 8</label>
+                            <textarea placeholder="Add specific notes about this question..." 
+                                      class="w-full h-24 p-3 border border-gray-300 rounded-md text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                      data-implementation="Link notes to specific question ID" data-mock="true">Q-Learning is model-free - doesn't need environment dynamics. Good choice for unknown MDP.</textarea>
+                        </div>
+                        <button data-event="click:saveQuestionNotes" class="w-full px-3 py-2 bg-accent text-white rounded-md text-sm font-medium hover:bg-emerald-600 transition-colors">
+                            <i class="fas fa-save mr-2"></i>Save Question Notes
+                        </button>
+                    </div>
+
+                    <!-- Recent Notes -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-history mr-2 text-secondary"></i>Recent Notes
+                        </h3>
+                        <!-- @MAP: recentNotes.map(note => ( -->
+                        <div class="space-y-3">
+                            <div class="p-3 bg-gray-50 rounded-lg" data-mock="true">
+                                <div class="text-xs text-gray-500 mb-1">Q7 - Tree Traversal</div>
+                                <div class="text-sm text-gray-800">Remember: DFS uses stack, BFS uses queue</div>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded-lg" data-mock="true">
+                                <div class="text-xs text-gray-500 mb-1">Q6 - Big O Notation</div>
+                                <div class="text-sm text-gray-800">Time complexity analysis for recursive algorithms</div>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded-lg" data-mock="true">
+                                <div class="text-xs text-gray-500 mb-1">Q5 - Dynamic Programming</div>
+                                <div class="text-sm text-gray-800">Memoization vs tabulation approaches</div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                        <button class="w-full mt-3 px-3 py-2 text-primary text-sm font-medium hover:bg-blue-50 transition-colors rounded-md">
+                            View All Notes <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: NotesPanel -->
+        </div>
+    </div>
+
+    <!-- @COMPONENT: ProgressModal -->
+    <div id="progressModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" data-implementation="Show/hide based on state">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">Session Progress</h3>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-1">
+                        <span>Overall Progress</span>
+                        <span data-bind="progress.percentage">60%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-primary h-2 rounded-full" style="width: 60%" data-bind="progress.bar"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="p-3 bg-accent/10 rounded-lg">
+                        <div class="text-2xl font-bold text-accent" data-bind="stats.correct">12</div>
+                        <div class="text-xs text-gray-600">Correct</div>
+                    </div>
+                    <div class="p-3 bg-red-50 rounded-lg">
+                        <div class="text-2xl font-bold text-red-600" data-bind="stats.incorrect">3</div>
+                        <div class="text-xs text-gray-600">Incorrect</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ProgressModal -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Mock data and UI interactions for demonstration
+            // In production, this would connect to a real backend and implement:
+            // - Question fetching from GATE Overflow API
+            // - Local storage for notes and answers
+            // - Progress tracking and analytics
+            // - Subject-wise filtering and navigation
+            
+            console.log('GATE Practice Hub initialized');
+            
+            // Placeholder for localStorage operations
+            // localStorage.setItem('gateNotes', JSON.stringify(notes));
+            // localStorage.setItem('gateAnswers', JSON.stringify(answers));
+            // localStorage.setItem('gateProgress', JSON.stringify(progress));
+        })();
+    </script>
+</body>
+</html>
